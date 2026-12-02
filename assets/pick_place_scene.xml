@@ -1,0 +1,92 @@
+<!--
+  Vision-guided pick-and-place scene.
+
+  The Franka Emika Panda (MuJoCo Menagerie, vendored unmodified in ./franka_emika_panda)
+  is mounted on a table. Four 4 cm cubes are spawned on the table (their poses are
+  randomized at reset by pickplace.scene) and must be stacked on the grey target pad.
+-->
+<mujoco model="franka pick and place">
+  <include file="franka_emika_panda/panda.xml"/>
+  <!-- panda.xml declares meshdir relative to its own folder; re-point it from here. -->
+  <compiler meshdir="franka_emika_panda/assets"/>
+
+  <option timestep="0.002" cone="elliptic" impratio="10" noslip_iterations="3"/>
+
+  <visual>
+    <headlight diffuse="0.4 0.4 0.4" ambient="0.25 0.25 0.25" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="150" elevation="-25" offwidth="1280" offheight="960"/>
+    <quality shadowsize="4096"/>
+    <map znear="0.01"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.35 0.45 0.6" rgb2="0.05 0.05 0.1" width="512" height="3072"/>
+    <texture type="2d" name="floor" builtin="checker" mark="edge" rgb1="0.22 0.24 0.27" rgb2="0.18 0.2 0.23"
+      markrgb="0.5 0.5 0.5" width="300" height="300"/>
+    <material name="floor" texture="floor" texuniform="true" texrepeat="4 4" reflectance="0.1"/>
+    <material name="table" rgba="0.58 0.56 0.53 1" specular="0.1" shininess="0.1"/>
+    <material name="leg" rgba="0.2 0.2 0.22 1"/>
+    <material name="pad" rgba="0.32 0.32 0.35 1" specular="0.05"/>
+    <material name="pad_rim" rgba="0.95 0.95 0.95 1"/>
+    <material name="cube_red" rgba="0.85 0.1 0.1 1" specular="0.2"/>
+    <material name="cube_green" rgba="0.1 0.7 0.15 1" specular="0.2"/>
+    <material name="cube_blue" rgba="0.1 0.2 0.85 1" specular="0.2"/>
+    <material name="cube_yellow" rgba="0.9 0.8 0.1 1" specular="0.2"/>
+  </asset>
+
+  <default>
+    <default class="cube">
+      <geom type="box" size="0.02 0.02 0.02" mass="0.05" friction="1.0 0.01 0.001" condim="4"
+        solref="0.005 1" priority="1"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light pos="0.4 -0.4 2.0" dir="-0.1 0.2 -1" directional="true" diffuse="0.5 0.5 0.5" castshadow="true"/>
+    <light pos="-0.5 0.6 2.0" dir="0.3 -0.3 -1" directional="true" diffuse="0.25 0.25 0.25" castshadow="false"/>
+    <geom name="floor" type="plane" size="0 0 0.05" pos="0 0 -0.75" material="floor"/>
+
+    <!-- Table: top surface at z = 0, robot base sits on it. -->
+    <body name="table" pos="0.35 0 0">
+      <geom name="table_top" type="box" size="0.6 0.6 0.025" pos="0 0 -0.025" material="table"/>
+      <geom type="box" size="0.03 0.03 0.36" pos="0.54 0.54 -0.41" material="leg" contype="0" conaffinity="0"/>
+      <geom type="box" size="0.03 0.03 0.36" pos="0.54 -0.54 -0.41" material="leg" contype="0" conaffinity="0"/>
+      <geom type="box" size="0.03 0.03 0.36" pos="-0.54 0.54 -0.41" material="leg" contype="0" conaffinity="0"/>
+      <geom type="box" size="0.03 0.03 0.36" pos="-0.54 -0.54 -0.41" material="leg" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- Target zone: a 12 cm square pad, 4 mm thick, with a thin white border (visual only). -->
+    <body name="target_zone" pos="0.45 -0.3 0">
+      <geom name="target_pad" type="box" size="0.06 0.06 0.002" pos="0 0 0.002" material="pad"/>
+      <geom type="box" size="0.064 0.004 0.0021" pos="0 0.064 0.002" material="pad_rim" contype="0" conaffinity="0"/>
+      <geom type="box" size="0.064 0.004 0.0021" pos="0 -0.064 0.002" material="pad_rim" contype="0" conaffinity="0"/>
+      <geom type="box" size="0.004 0.064 0.0021" pos="0.064 0 0.002" material="pad_rim" contype="0" conaffinity="0"/>
+      <geom type="box" size="0.004 0.064 0.0021" pos="-0.064 0 0.002" material="pad_rim" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- Cubes: initial poses here are placeholders; pickplace.scene randomizes them at reset. -->
+    <body name="cube_red" pos="0.5 0.0 0.02">
+      <freejoint name="cube_red"/>
+      <geom name="cube_red" class="cube" material="cube_red"/>
+    </body>
+    <body name="cube_green" pos="0.5 0.1 0.02">
+      <freejoint name="cube_green"/>
+      <geom name="cube_green" class="cube" material="cube_green"/>
+    </body>
+    <body name="cube_blue" pos="0.5 0.2 0.02">
+      <freejoint name="cube_blue"/>
+      <geom name="cube_blue" class="cube" material="cube_blue"/>
+    </body>
+    <body name="cube_yellow" pos="0.6 0.1 0.02">
+      <freejoint name="cube_yellow"/>
+      <geom name="cube_yellow" class="cube" material="cube_yellow"/>
+    </body>
+
+    <!-- Fixed overhead RGB-D camera looking straight down (camera -z axis = world -z). -->
+    <camera name="overhead" pos="0.5 -0.03 0.9" quat="1 0 0 0" fovy="45"/>
+    <!-- Angled "showcase" camera used for videos, aimed at an empty marker body. -->
+    <body name="showcase_target" pos="0.33 -0.05 0.25"/>
+    <camera name="showcase" mode="targetbody" target="showcase_target" pos="1.35 0.6 1.05" fovy="42"/>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+
+# Generated media: only the README assets are tracked
+media/*
+!media/demo.gif
+!media/perception.png
+!media/frame.png
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

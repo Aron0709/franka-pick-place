@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pickplace"
+version = "0.1.0"
+description = "Vision-guided pick-and-place with a Franka Emika Panda in MuJoCo"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "mujoco>=3.3,<5",
+    "numpy>=1.26,<3",
+    "opencv-python-headless>=4.9,<5",
+    "imageio>=2.34,<3",
+    "imageio-ffmpeg>=0.5,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
