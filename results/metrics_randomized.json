@@ -1,0 +1,2374 @@
+{
+  "summary": {
+    "episodes": 50,
+    "cubes": 200,
+    "pick_success_rate": 1.0,
+    "first_attempt_pick_rate": 1.0,
+    "place_success_rate": 1.0,
+    "stack_success_rate": 1.0,
+    "full_tower_rate": 1.0,
+    "mean_cycle_time_per_cube_s": 6.192599999999288,
+    "mean_episode_time_s": 25.97039999999648,
+    "perception_error_mm": {
+      "mean": 0.5727824052419865,
+      "median": 0.4959485992326499,
+      "max": 1.609099082641151
+    },
+    "failure_modes": {},
+    "sim_diverged_episodes": 0,
+    "wall_time_s": 575.0524108409882,
+    "randomized": true
+  },
+  "episodes": [
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.64999999999949,
+          "perception_error_mm": 0.7333638268022296,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.0100000000014075,
+          "perception_error_mm": 0.3245783767485224,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.389999999999423,
+          "perception_error_mm": 1.218198327905043,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.979999999996686,
+          "perception_error_mm": 0.17724033615339888,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.22999999999634,
+      "seed": 0,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.229999999999536,
+          "perception_error_mm": 1.0557147792785515,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.000000000001218,
+          "perception_error_mm": 0.31635325597011066,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.8500000000001044,
+          "perception_error_mm": 0.11093365107849901,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.6299999999963255,
+          "perception_error_mm": 0.4827784228606844,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.90999999999652,
+      "seed": 1,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.259999999999533,
+          "perception_error_mm": 0.45154878305890883,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.820000000001171,
+          "perception_error_mm": 0.2514949984533771,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.539999999999855,
+          "perception_error_mm": 1.3881363245838807,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.729999999996824,
+          "perception_error_mm": 0.2722611096382924,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.549999999996718,
+      "seed": 2,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.889999999999573,
+          "perception_error_mm": 0.36102956116092394,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.180000000001127,
+          "perception_error_mm": 0.5623616257929797,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.200000000000053,
+          "perception_error_mm": 0.6474181206460078,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.479999999996409,
+          "perception_error_mm": 0.8421639021311116,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.949999999996496,
+      "seed": 3,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.5599999999995,
+          "perception_error_mm": 1.3365187209179406,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.270000000001454,
+          "perception_error_mm": 0.5375125068745702,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.499999999999211,
+          "perception_error_mm": 1.0097475461337126,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.119999999996608,
+          "perception_error_mm": 0.19818297725959236,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.64999999999611,
+      "seed": 4,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.519999999999504,
+          "perception_error_mm": 0.6122851993125792,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.600000000001547,
+          "perception_error_mm": 0.9382408870489393,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.2099999999991145,
+          "perception_error_mm": 0.569449774016332,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.939999999996708,
+          "perception_error_mm": 0.2710972937288285,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.469999999996208,
+      "seed": 5,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.73999999999959,
+          "perception_error_mm": 0.5231435583978403,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.490000000001164,
+          "perception_error_mm": 1.5028011933779113,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.980000000000032,
+          "perception_error_mm": 0.5028312763166022,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.239999999996542,
+          "perception_error_mm": 0.44449539293839635,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.649999999996663,
+      "seed": 6,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.949999999999567,
+          "perception_error_mm": 0.11919471814300106,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.1800000000011535,
+          "perception_error_mm": 0.5804284682713797,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.18000000000001,
+          "perception_error_mm": 0.6174781834936242,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.9099999999967245,
+          "perception_error_mm": 0.40654153766973883,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.41999999999679,
+      "seed": 7,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.899999999999572,
+          "perception_error_mm": 0.1462237232689948,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.220000000001145,
+          "perception_error_mm": 0.47658767441104266,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.259999999999975,
+          "perception_error_mm": 0.7473313842613528,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.07999999999663,
+          "perception_error_mm": 0.19352329310020652,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.659999999996657,
+      "seed": 8,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.089999999999551,
+          "perception_error_mm": 0.44561276086156826,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.310000000001259,
+          "perception_error_mm": 0.8694599864218756,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.119999999999804,
+          "perception_error_mm": 0.28307991407901784,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.8699999999961925,
+          "perception_error_mm": 0.4965651835332561,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.58999999999614,
+      "seed": 9,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.6699999999994874,
+          "perception_error_mm": 0.8844894151725757,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.41000000000155,
+          "perception_error_mm": 0.7296682009327172,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.099999999999211,
+          "perception_error_mm": 0.5764972628542494,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.429999999996436,
+          "perception_error_mm": 0.3722543998191038,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.80999999999602,
+      "seed": 10,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.0699999999995535,
+          "perception_error_mm": 0.1929781487001683,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.2900000000012435,
+          "perception_error_mm": 1.1003137725858008,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.459999999999651,
+          "perception_error_mm": 1.1801953187210732,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.159999999996586,
+          "perception_error_mm": 0.5078198135318434,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.17999999999637,
+      "seed": 11,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.019999999999559,
+          "perception_error_mm": 0.6433465938598725,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.780000000001051,
+          "perception_error_mm": 0.33306439054145887,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.080000000000359,
+          "perception_error_mm": 0.45685454166079326,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.669999999996303,
+          "perception_error_mm": 0.3533412532026083,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.749999999996607,
+      "seed": 12,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.219999999999537,
+          "perception_error_mm": 0.5587260202587443,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.93000000000119,
+          "perception_error_mm": 0.6800152159677832,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.309999999999921,
+          "perception_error_mm": 1.4077407529561423,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.419999999996442,
+          "perception_error_mm": 0.47990469827860854,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.079999999996424,
+      "seed": 13,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.409999999999516,
+          "perception_error_mm": 0.9593503922368172,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.100000000001331,
+          "perception_error_mm": 0.3839827350329448,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.68999999999939,
+          "perception_error_mm": 1.443575434504373,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.939999999996708,
+          "perception_error_mm": 0.2832390811204879,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.33999999999628,
+      "seed": 14,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.639999999999491,
+          "perception_error_mm": 0.7198558877696535,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.6100000000016035,
+          "perception_error_mm": 1.3335505116117776,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.239999999998982,
+          "perception_error_mm": 0.5630737788508565,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.1499999999965915,
+          "perception_error_mm": 0.4262037700613121,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.839999999996003,
+      "seed": 15,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.029999999999558,
+          "perception_error_mm": 0.2996908586335037,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.190000000001192,
+          "perception_error_mm": 0.47644593492068177,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.5299999999997365,
+          "perception_error_mm": 0.991149061322796,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.889999999996736,
+          "perception_error_mm": 0.1019675907983292,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.839999999996557,
+      "seed": 16,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.759999999999588,
+          "perception_error_mm": 0.5182294754712844,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.530000000001186,
+          "perception_error_mm": 1.609099082641151,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.029999999999951,
+          "perception_error_mm": 0.8071526355171326,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.109999999996614,
+          "perception_error_mm": 0.37222172603507286,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.629999999996674,
+      "seed": 17,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.82999999999958,
+          "perception_error_mm": 0.2656691506568538,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.710000000001277,
+          "perception_error_mm": 1.0061927972020437,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.20999999999963,
+          "perception_error_mm": 1.0972484085022358,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.309999999996503,
+          "perception_error_mm": 0.40740387086110136,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.259999999996325,
+      "seed": 18,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.7599999999994775,
+          "perception_error_mm": 1.117905259048395,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.20000000000152,
+          "perception_error_mm": 0.5676738081265051,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.029999999999356,
+          "perception_error_mm": 0.6397933355570217,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.219999999996553,
+          "perception_error_mm": 0.31128797001398767,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.40999999999624,
+      "seed": 19,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.239999999999535,
+          "perception_error_mm": 0.6790598157703711,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.790000000001152,
+          "perception_error_mm": 0.5311202197911292,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.5799999999998775,
+          "perception_error_mm": 1.1752552645592669,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.939999999996708,
+          "perception_error_mm": 0.10937692404554067,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.749999999996607,
+      "seed": 20,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.9699999999995645,
+          "perception_error_mm": 0.09742042386912927,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.490000000001266,
+          "perception_error_mm": 0.912311264751368,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.49999999999954,
+          "perception_error_mm": 1.411306832625801,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.259999999996531,
+          "perception_error_mm": 0.4792024217032158,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.419999999996236,
+      "seed": 21,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.249999999999534,
+          "perception_error_mm": 0.47942504491239235,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.9700000000012166,
+          "perception_error_mm": 0.08697215152724426,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.870000000000102,
+          "perception_error_mm": 0.5468099718056016,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.199999999996564,
+          "perception_error_mm": 0.3401211631243831,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.48999999999675,
+      "seed": 22,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.039999999999557,
+          "perception_error_mm": 0.28157278257076884,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.93000000000111,
+          "perception_error_mm": 0.6016149983154839,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.330000000000069,
+          "perception_error_mm": 0.5675875126980228,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.509999999996392,
+          "perception_error_mm": 0.40178909118675976,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.009999999996463,
+      "seed": 23,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.479999999999508,
+          "perception_error_mm": 0.7911637847443319,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.050000000001345,
+          "perception_error_mm": 0.6371381533714574,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.949999999999783,
+          "perception_error_mm": 0.21727155358598585,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.129999999996603,
+          "perception_error_mm": 0.31490567978846395,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.809999999996574,
+      "seed": 24,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.289999999999529,
+          "perception_error_mm": 0.7754304501887663,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.040000000001258,
+          "perception_error_mm": 0.6703973702565386,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.089999999999883,
+          "perception_error_mm": 0.2555889661765963,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.80999999999678,
+          "perception_error_mm": 0.09520498287011928,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.429999999996785,
+      "seed": 25,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.019999999999559,
+          "perception_error_mm": 0.6399636540924108,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.390000000001255,
+          "perception_error_mm": 0.6133898981878373,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.139999999999784,
+          "perception_error_mm": 0.5227304717431995,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.669999999996303,
+          "perception_error_mm": 0.31748115206403094,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.419999999996236,
+      "seed": 26,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.27999999999953,
+          "perception_error_mm": 0.43177815146954834,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.710000000001477,
+          "perception_error_mm": 1.2412000744251586,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.319999999999169,
+          "perception_error_mm": 0.8573015807143863,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.829999999996769,
+          "perception_error_mm": 0.3503382845014524,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.33999999999628,
+      "seed": 27,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.129999999999547,
+          "perception_error_mm": 0.330666850748765,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.99000000000117,
+          "perception_error_mm": 0.285192517452301,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.80000000000023,
+          "perception_error_mm": 0.21047424435564158,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.119999999996608,
+          "perception_error_mm": 0.49837514281954276,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.23999999999689,
+      "seed": 28,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.319999999999526,
+          "perception_error_mm": 0.8900786767902659,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.720000000001498,
+          "perception_error_mm": 0.6494593361295422,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.839999999999391,
+          "perception_error_mm": 0.2044348259479786,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.219999999996553,
+          "perception_error_mm": 0.24474366885345228,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.299999999996302,
+      "seed": 29,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.9699999999995645,
+          "perception_error_mm": 0.05377712983064922,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.240000000001182,
+          "perception_error_mm": 0.31640653309571926,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.35999999999984,
+          "perception_error_mm": 0.626574597622814,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.529999999996381,
+          "perception_error_mm": 0.3820637820943588,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.299999999996302,
+      "seed": 30,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.129999999999547,
+          "perception_error_mm": 0.5357201175876697,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.99000000000117,
+          "perception_error_mm": 0.23388244793483112,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.80000000000023,
+          "perception_error_mm": 0.49522175336855895,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.319999999996497,
+          "perception_error_mm": 0.9900021263513443,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.43999999999678,
+      "seed": 31,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.949999999999567,
+          "perception_error_mm": 0.06793562672750793,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.600000000001294,
+          "perception_error_mm": 0.9877626837075102,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.749999999999876,
+          "perception_error_mm": 0.577572635307671,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.919999999996719,
+          "perception_error_mm": 0.5466769045115287,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.41999999999679,
+      "seed": 32,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.91999999999957,
+          "perception_error_mm": 0.12927186190733203,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.85000000000103,
+          "perception_error_mm": 0.38720479536819485,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.5600000000001195,
+          "perception_error_mm": 1.3042229173198563,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.199999999996564,
+          "perception_error_mm": 0.31979261134696974,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.72999999999662,
+      "seed": 33,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.7599999999994775,
+          "perception_error_mm": 1.1158057958881107,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.010000000001456,
+          "perception_error_mm": 0.3451361285887268,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.889999999999603,
+          "perception_error_mm": 0.5243661739787185,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.329999999996492,
+          "perception_error_mm": 0.47193233762895076,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.189999999996363,
+      "seed": 34,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.629999999999492,
+          "perception_error_mm": 1.0745975415739082,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.260000000001482,
+          "perception_error_mm": 0.454367460974619,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.709999999999596,
+          "perception_error_mm": 0.4990953543431536,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.889999999996736,
+          "perception_error_mm": 0.20677328016819257,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.68999999999664,
+      "seed": 35,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.849999999999578,
+          "perception_error_mm": 0.33765860098963374,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.650000000001266,
+          "perception_error_mm": 1.023756802615223,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.92999999999982,
+          "perception_error_mm": 0.31348959284611144,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.959999999996697,
+          "perception_error_mm": 0.06927499434691228,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.589999999996696,
+      "seed": 36,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.349999999999523,
+          "perception_error_mm": 0.9496734498464384,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.770000000001194,
+          "perception_error_mm": 0.33023295190981605,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.950000000000147,
+          "perception_error_mm": 0.5342848505425807,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.259999999996531,
+          "perception_error_mm": 0.3528791462607659,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.52999999999673,
+      "seed": 37,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.849999999999578,
+          "perception_error_mm": 0.14317042290422163,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.4000000000011825,
+          "perception_error_mm": 0.5726066448204342,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.039999999999981,
+          "perception_error_mm": 0.2989876868177925,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.36999999999647,
+          "perception_error_mm": 0.3498885609068531,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.859999999996546,
+      "seed": 38,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.4699999999995095,
+          "perception_error_mm": 0.8190878164836045,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.8000000000012575,
+          "perception_error_mm": 0.22154040143653497,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.1899999999998805,
+          "perception_error_mm": 0.7530840298255915,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.979999999996686,
+          "perception_error_mm": 0.459253639672353,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.639999999996668,
+      "seed": 39,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.949999999999567,
+          "perception_error_mm": 0.2796379558698496,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.820000000001033,
+          "perception_error_mm": 0.43997802346277187,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.550000000000125,
+          "perception_error_mm": 0.8550735001478257,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.179999999996575,
+          "perception_error_mm": 0.29349199737761905,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.699999999996635,
+      "seed": 40,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.409999999999516,
+          "perception_error_mm": 0.6614712258418088,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.990000000001294,
+          "perception_error_mm": 0.4354713313518232,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.7899999999994325,
+          "perception_error_mm": 1.5522555646334077,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.999999999996675,
+          "perception_error_mm": 0.2478779474640293,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.389999999996252,
+      "seed": 41,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.989999999999562,
+          "perception_error_mm": 0.16757657717368904,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.520000000001285,
+          "perception_error_mm": 0.5484238787470207,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.069999999999734,
+          "perception_error_mm": 0.6474700438482909,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.029999999996658,
+          "perception_error_mm": 0.22578932802917137,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.809999999996574,
+      "seed": 42,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.589999999999496,
+          "perception_error_mm": 0.9274564953985281,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.8500000000013275,
+          "perception_error_mm": 0.14755724604730006,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.689999999999452,
+          "perception_error_mm": 1.3885299611077497,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.07999999999663,
+          "perception_error_mm": 0.3793744388249173,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.40999999999624,
+      "seed": 43,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.64999999999949,
+          "perception_error_mm": 1.2380520438764309,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.960000000001391,
+          "perception_error_mm": 0.4953320149320437,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.34999999999949,
+          "perception_error_mm": 0.6296061159865071,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.36999999999647,
+          "perception_error_mm": 0.7595040245542269,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.529999999996175,
+      "seed": 44,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.329999999999525,
+          "perception_error_mm": 0.5709336076831073,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.340000000001376,
+          "perception_error_mm": 0.47980942217810424,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.709999999999791,
+          "perception_error_mm": 0.4375737344306762,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.949999999996702,
+          "perception_error_mm": 0.3792297085156002,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.52999999999673,
+      "seed": 45,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.619999999999493,
+          "perception_error_mm": 1.191145542424929,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.980000000001384,
+          "perception_error_mm": 0.48895861455593614,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.889999999999754,
+          "perception_error_mm": 0.665966345989641,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.3899999999964585,
+          "perception_error_mm": 0.43354743870296997,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.079999999996424,
+      "seed": 46,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.259999999999533,
+          "perception_error_mm": 0.9894311564457128,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.470000000001388,
+          "perception_error_mm": 0.8344225735696809,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.929999999999616,
+          "perception_error_mm": 0.16867724336402956,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.099999999996619,
+          "perception_error_mm": 0.35510830330193155,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.95999999999649,
+      "seed": 47,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.759999999999588,
+          "perception_error_mm": 0.30493378456474673,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.010000000001012,
+          "perception_error_mm": 0.25968198024385075,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.230000000000302,
+          "perception_error_mm": 0.8043591482522688,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.069999999996636,
+          "perception_error_mm": 0.13464313897538277,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 25.269999999996873,
+      "seed": 48,
+      "sim_diverged": false
+    },
+    {
+      "cubes": [
+        {
+          "color": "red",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.409999999999516,
+          "perception_error_mm": 1.0461821240692424,
+          "failure": null
+        },
+        {
+          "color": "green",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.2900000000013945,
+          "perception_error_mm": 0.8042522447735324,
+          "failure": null
+        },
+        {
+          "color": "blue",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 5.899999999999659,
+          "perception_error_mm": 0.46911875401798564,
+          "failure": null
+        },
+        {
+          "color": "yellow",
+          "picked": true,
+          "placed_in_zone": true,
+          "stacked": true,
+          "attempts": 1,
+          "cycle_time_s": 6.219999999996553,
+          "perception_error_mm": 0.31480801203627423,
+          "failure": null
+        }
+      ],
+      "episode_time_s": 26.019999999996458,
+      "seed": 49,
+      "sim_diverged": false
+    }
+  ]
+}
