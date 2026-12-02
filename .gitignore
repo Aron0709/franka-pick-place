@@ -18,3 +18,4 @@ media/*
 .DS_Store
 .idea/
 .vscode/
+MUJOCO_LOG.TXT

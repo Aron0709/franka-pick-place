@@ -16,7 +16,7 @@ def test_ik_converges_to_reachable_top_down_targets(model, handles):
         result = ik.solve(target, rot, HOME_QPOS)
         assert result.converged(pos_tol=1e-3, rot_tol=1e-2), (target, result)
         assert np.all(result.qpos >= ik.lower - 1e-9) and np.all(result.qpos <= ik.upper + 1e-9)
-        pos, r = ik.forward(result.qpos)
+        pos, _ = ik.forward(result.qpos)
         assert np.linalg.norm(pos - target) < 1e-3
 
 

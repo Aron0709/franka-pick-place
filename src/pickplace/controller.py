@@ -83,7 +83,6 @@ class ArmController:
         self.substeps = max(1, round(control_dt / model.opt.timestep))
         self.q_cmd = data.qpos[handles.arm_qpos_adr].copy()
         self.callbacks: list[StepCallback] = []
-        self.max_ik_error = 0.0  # worst IK position residual seen during tracking (m)
 
     # ------------------------------------------------------------------ low level
     def _command(self, q: np.ndarray) -> None:
@@ -106,11 +105,6 @@ class ArmController:
     def commanded_pose(self) -> tuple[np.ndarray, np.ndarray]:
         return self.ik.forward(self.q_cmd)
 
-    def tcp_pose(self) -> tuple[np.ndarray, np.ndarray]:
-        """Measured TCP pose from the simulator."""
-        sid = self.h.tcp_site
-        return self.data.site_xpos[sid].copy(), self.data.site_xmat[sid].reshape(3, 3).copy()
-
     def move_to(self, pos: np.ndarray, rot: np.ndarray, duration: float) -> None:
         """Minimum-jerk Cartesian move of the TCP to (pos, rot)."""
         p0, r0 = self.commanded_pose()
@@ -120,9 +114,7 @@ class ArmController:
             s = min_jerk(k / n_ticks)
             p = p0 + s * (np.asarray(pos) - p0)
             r = slerp_rotation(r0, rot, s)
-            result = self.ik.solve(p, r, self.q_cmd, max_iters=20)
-            self.max_ik_error = max(self.max_ik_error, result.pos_error)
-            self._command(result.qpos)
+            self._command(self.ik.solve(p, r, self.q_cmd, max_iters=20).qpos)
             self._tick()
 
     def move_joints(self, q_target: np.ndarray, duration: float) -> None:

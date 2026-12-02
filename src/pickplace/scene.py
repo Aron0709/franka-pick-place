@@ -56,7 +56,7 @@ class SceneHandles:
     target_xy: np.ndarray
 
     @classmethod
-    def from_model(cls, model: mujoco.MjModel) -> "SceneHandles":
+    def from_model(cls, model: mujoco.MjModel) -> SceneHandles:
         joints = [model.joint(name) for name in ARM_JOINTS]
         return cls(
             arm_qpos_adr=np.array([j.qposadr[0] for j in joints]),
@@ -109,9 +109,7 @@ def sample_cube_poses(rng: np.random.Generator) -> dict[str, tuple[np.ndarray, f
     return poses
 
 
-def reset_episode(
-    model: mujoco.MjModel, data: mujoco.MjData, handles: SceneHandles, rng: np.random.Generator
-) -> None:
+def reset_episode(model: mujoco.MjModel, data: mujoco.MjData, handles: SceneHandles, rng: np.random.Generator) -> None:
     """Put the arm at home with an open gripper and scatter the cubes randomly."""
     mujoco.mj_resetData(model, data)
     data.qpos[handles.arm_qpos_adr] = HOME_QPOS
@@ -142,7 +140,9 @@ class DomainRandomizer:
     original model rather than drifting.
     """
 
-    def __init__(self, model: mujoco.MjModel, handles: SceneHandles, ranges: RandomizationRanges = RandomizationRanges()):
+    def __init__(
+        self, model: mujoco.MjModel, handles: SceneHandles, ranges: RandomizationRanges = RandomizationRanges()
+    ):
         self.model = model
         self.ranges = ranges
         self.bodies = np.array(list(handles.cube_bodies.values()))

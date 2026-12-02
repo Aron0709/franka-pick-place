@@ -20,5 +20,7 @@ jobs:
           cache: pip
       - name: Install package
         run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src scripts tests && ruff format --check src scripts tests
       - name: Run tests
         run: pytest -q

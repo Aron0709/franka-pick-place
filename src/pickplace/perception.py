@@ -50,12 +50,9 @@ class CameraIntrinsics:
     cy: float
 
     @classmethod
-    def from_model(cls, model: mujoco.MjModel, cam_id: int, width: int, height: int) -> "CameraIntrinsics":
+    def from_model(cls, model: mujoco.MjModel, cam_id: int, width: int, height: int) -> CameraIntrinsics:
         f = 0.5 * height / np.tan(np.deg2rad(model.cam_fovy[cam_id]) / 2.0)
         return cls(width, height, f, f, width / 2.0, height / 2.0)
-
-    def matrix(self) -> np.ndarray:
-        return np.array([[self.fx, 0.0, self.cx], [0.0, self.fy, self.cy], [0.0, 0.0, 1.0]])
 
 
 @dataclass(frozen=True)

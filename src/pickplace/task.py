@@ -172,8 +172,7 @@ class PickPlaceTask:
             cube.attempts += 1
             target, yaw = detection.position, detection.yaw
 
-            self._enter(Phase.APPROACH, color)
-            self.arm.set_gripper(GRIPPER_OPEN, 0.0)
+            self._enter(Phase.APPROACH, color)  # the gripper is already open here
             self._move(target + [0.0, 0.0, cfg.approach_height], yaw)
 
             self._enter(Phase.DESCEND, color)
