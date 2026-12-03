@@ -1,0 +1,15 @@
+<!--
+  Deformable-object grasping scene: the bin-picking cell with a soft sponge-like block
+  (MuJoCo flexcomp, trilinear FEM) lying in the bin. Used by pickplace.soft_grasp.
+-->
+<mujoco model="franka soft grasp">
+  <include file="bin_scene.xml"/>
+  <worldbody>
+    <flexcomp name="sponge" type="grid" count="5 5 4" spacing="0.014 0.014 0.0133" pos="0.49 0.08 0.026"
+      radius="0.001" rgba="0.95 0.75 0.2 1" dim="3" mass="0.04" dof="trilinear">
+      <elasticity young="6e3" poisson="0.25" damping="0.002"/>
+      <contact condim="3" solref="0.005 1" selfcollide="none"/>
+      <edge equality="false"/>
+    </flexcomp>
+  </worldbody>
+</mujoco>

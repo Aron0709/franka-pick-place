@@ -1,0 +1,586 @@
+{
+ "condition": "failures",
+ "method": "baseline",
+ "episodes": [
+  {
+   "seed": 0,
+   "n_objects": 14,
+   "n_in_bin_start": 13,
+   "n_cleared": 5,
+   "n_in_tote": 5,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 5,
+   "sim_time": 206.5300000002657,
+   "wall_time": 26.89751887321472,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 35,
+   "failed_objects": 5,
+   "recovered_objects": 2,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "knocked": 8,
+    "off_center": 11
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 1,
+   "n_objects": 11,
+   "n_in_bin_start": 11,
+   "n_cleared": 1,
+   "n_in_tote": 1,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 1,
+   "sim_time": 207.29000000026932,
+   "wall_time": 23.327096223831177,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 39,
+   "failed_objects": 1,
+   "recovered_objects": 0,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "knocked": 4,
+    "off_center": 10
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 2,
+   "n_objects": 14,
+   "n_in_bin_start": 14,
+   "n_cleared": 5,
+   "n_in_tote": 4,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 4,
+   "sim_time": 216.230000000312,
+   "wall_time": 29.13229012489319,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 35,
+   "failed_objects": 5,
+   "recovered_objects": 2,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 10,
+    "knocked": 7
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 3,
+   "n_objects": 14,
+   "n_in_bin_start": 14,
+   "n_cleared": 5,
+   "n_in_tote": 5,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 5,
+   "sim_time": 216.41000000031286,
+   "wall_time": 25.213104009628296,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 35,
+   "failed_objects": 4,
+   "recovered_objects": 2,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 12,
+    "knocked": 7
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 4,
+   "n_objects": 13,
+   "n_in_bin_start": 13,
+   "n_cleared": 6,
+   "n_in_tote": 6,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 6,
+   "sim_time": 205.48000000026067,
+   "wall_time": 28.201648950576782,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 34,
+   "failed_objects": 8,
+   "recovered_objects": 2,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 14,
+    "knocked": 4
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 5,
+   "n_objects": 13,
+   "n_in_bin_start": 13,
+   "n_cleared": 8,
+   "n_in_tote": 7,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 7,
+   "sim_time": 209.51000000027992,
+   "wall_time": 28.232656002044678,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 33,
+   "failed_objects": 7,
+   "recovered_objects": 3,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "knocked": 4,
+    "off_center": 8
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 6,
+   "n_objects": 11,
+   "n_in_bin_start": 11,
+   "n_cleared": 5,
+   "n_in_tote": 5,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 5,
+   "sim_time": 218.2800000003218,
+   "wall_time": 18.192411184310913,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 35,
+   "failed_objects": 3,
+   "recovered_objects": 1,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "knocked": 4,
+    "off_center": 10
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 7,
+   "n_objects": 15,
+   "n_in_bin_start": 15,
+   "n_cleared": 10,
+   "n_in_tote": 8,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 8,
+   "sim_time": 217.02000000031578,
+   "wall_time": 29.727811098098755,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 31,
+   "failed_objects": 4,
+   "recovered_objects": 2,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "knocked": 4,
+    "off_center": 11
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 8,
+   "n_objects": 13,
+   "n_in_bin_start": 13,
+   "n_cleared": 6,
+   "n_in_tote": 6,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 6,
+   "sim_time": 220.0400000003302,
+   "wall_time": 30.16577386856079,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 34,
+   "failed_objects": 4,
+   "recovered_objects": 2,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "knocked": 7,
+    "off_center": 11
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 9,
+   "n_objects": 11,
+   "n_in_bin_start": 11,
+   "n_cleared": 8,
+   "n_in_tote": 6,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 6,
+   "sim_time": 212.82000000029572,
+   "wall_time": 26.623759031295776,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 33,
+   "failed_objects": 3,
+   "recovered_objects": 1,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 11,
+    "knocked": 5
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 10,
+   "n_objects": 14,
+   "n_in_bin_start": 14,
+   "n_cleared": 6,
+   "n_in_tote": 5,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 5,
+   "sim_time": 208.38000000027452,
+   "wall_time": 25.423792123794556,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 35,
+   "failed_objects": 5,
+   "recovered_objects": 2,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 10,
+    "knocked": 7
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 11,
+   "n_objects": 9,
+   "n_in_bin_start": 8,
+   "n_cleared": 5,
+   "n_in_tote": 5,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 5,
+   "sim_time": 206.31000000026464,
+   "wall_time": 21.85723900794983,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 35,
+   "failed_objects": 3,
+   "recovered_objects": 2,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 12,
+    "knocked": 6
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 12,
+   "n_objects": 12,
+   "n_in_bin_start": 11,
+   "n_cleared": 1,
+   "n_in_tote": 1,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 1,
+   "sim_time": 208.80000000027653,
+   "wall_time": 28.308202028274536,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 39,
+   "failed_objects": 1,
+   "recovered_objects": 0,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 8,
+    "knocked": 4
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 13,
+   "n_objects": 15,
+   "n_in_bin_start": 14,
+   "n_cleared": 9,
+   "n_in_tote": 9,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 9,
+   "sim_time": 209.320000000279,
+   "wall_time": 32.02142786979675,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 31,
+   "failed_objects": 6,
+   "recovered_objects": 4,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 12,
+    "knocked": 7
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 14,
+   "n_objects": 9,
+   "n_in_bin_start": 9,
+   "n_cleared": 3,
+   "n_in_tote": 3,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 3,
+   "sim_time": 207.74000000027146,
+   "wall_time": 16.47891092300415,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 37,
+   "failed_objects": 1,
+   "recovered_objects": 0,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 13,
+    "knocked": 6
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 15,
+   "n_objects": 15,
+   "n_in_bin_start": 15,
+   "n_cleared": 7,
+   "n_in_tote": 7,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 7,
+   "sim_time": 219.3100000003267,
+   "wall_time": 29.194809198379517,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 33,
+   "failed_objects": 5,
+   "recovered_objects": 2,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 9,
+    "knocked": 5
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 16,
+   "n_objects": 12,
+   "n_in_bin_start": 12,
+   "n_cleared": 5,
+   "n_in_tote": 4,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 4,
+   "sim_time": 215.63000000030914,
+   "wall_time": 27.602604150772095,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 35,
+   "failed_objects": 4,
+   "recovered_objects": 2,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 6,
+    "knocked": 10
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 17,
+   "n_objects": 13,
+   "n_in_bin_start": 12,
+   "n_cleared": 1,
+   "n_in_tote": 1,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 1,
+   "sim_time": 216.6700000003141,
+   "wall_time": 27.289550065994263,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 39,
+   "failed_objects": 4,
+   "recovered_objects": 0,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 10,
+    "knocked": 7
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 18,
+   "n_objects": 15,
+   "n_in_bin_start": 15,
+   "n_cleared": 3,
+   "n_in_tote": 3,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 3,
+   "sim_time": 219.40000000032714,
+   "wall_time": 27.931464910507202,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 37,
+   "failed_objects": 3,
+   "recovered_objects": 1,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "knocked": 6,
+    "off_center": 14
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  },
+  {
+   "seed": 19,
+   "n_objects": 12,
+   "n_in_bin_start": 12,
+   "n_cleared": 6,
+   "n_in_tote": 6,
+   "cleared": false,
+   "attempts": 40,
+   "picks": 6,
+   "sim_time": 199.38000000023155,
+   "wall_time": 22.61592698097229,
+   "stop_reason": "attempt budget",
+   "failed_attempts": 34,
+   "failed_objects": 5,
+   "recovered_objects": 3,
+   "outcomes": {
+    "released": 40
+   },
+   "injected": {
+    "off_center": 7,
+    "knocked": 8
+   },
+   "slip_detections": 0,
+   "slip_true": 0,
+   "transparent_total": 0,
+   "transparent_cleared": 0,
+   "transparent_hits": 0,
+   "diverged": false
+  }
+ ]
+}

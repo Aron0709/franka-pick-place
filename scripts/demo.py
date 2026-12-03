@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import time
 from pathlib import Path
+from typing import Any, cast
 
 import cv2
 import imageio.v2 as imageio
@@ -116,12 +117,12 @@ def run_headless(seed: int, fps: int, gif_width: int) -> None:
     )
 
     frames = recorder.frames
-    imageio.mimwrite(MEDIA_DIR / "demo.mp4", frames, fps=fps, quality=8, macro_block_size=8)
+    imageio.mimwrite(MEDIA_DIR / "demo.mp4", cast(Any, frames), fps=fps, quality=8, macro_block_size=8)
     # GIF: half frame rate, downscaled, 2x playback speed to keep it short and small.
     h, w = frames[0].shape[:2]
     gif_size = (gif_width, round(h * gif_width / w))
     gif_frames = [cv2.resize(f, gif_size, interpolation=cv2.INTER_AREA) for f in frames[::4]]
-    imageio.mimwrite(MEDIA_DIR / "demo.gif", gif_frames, duration=1000 * 4 / fps / 2, loop=0)
+    imageio.mimwrite(MEDIA_DIR / "demo.gif", cast(Any, gif_frames), duration=1000 * 4 / fps / 2, loop=0)
     imageio.imwrite(MEDIA_DIR / "frame.png", frames[len(frames) // 3])
     for name in ("demo.mp4", "demo.gif", "perception.png", "frame.png"):
         print(f"wrote {MEDIA_DIR / name} ({(MEDIA_DIR / name).stat().st_size / 1e6:.2f} MB)")

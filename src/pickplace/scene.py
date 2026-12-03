@@ -84,6 +84,12 @@ def load_model(xml_path: Path = SCENE_XML) -> mujoco.MjModel:
        below the real Franka Hand's 70 N continuous force.
     """
     spec = mujoco.MjSpec.from_file(str(xml_path))
+    apply_robot_tweaks(spec)
+    return spec.compile()
+
+
+def apply_robot_tweaks(spec: mujoco.MjSpec) -> None:
+    """Apply the TCP site, gravity compensation and gripper gain (see :func:`load_model`) to a spec."""
     for name in ROBOT_BODIES:
         spec.body(name).gravcomp = 1.0
     gripper = spec.actuator(GRIPPER_ACTUATOR)
@@ -96,7 +102,6 @@ def load_model(xml_path: Path = SCENE_XML) -> mujoco.MjModel:
         size=[0.004, 0.004, 0.004],
         rgba=[1.0, 0.0, 1.0, 0.0],  # invisible in renders; toggle alpha for debugging
     )
-    return spec.compile()
 
 
 def sample_cube_poses(rng: np.random.Generator) -> dict[str, tuple[np.ndarray, float]]:

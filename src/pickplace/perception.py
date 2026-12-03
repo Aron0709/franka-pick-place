@@ -92,7 +92,7 @@ def segment(rgb: np.ndarray, color: str) -> np.ndarray:
     hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
     mask = np.zeros(rgb.shape[:2], dtype=np.uint8)
     for lo, hi in HSV_RANGES[color]:
-        mask |= cv2.inRange(hsv, np.array(lo), np.array(hi))
+        mask = np.bitwise_or(mask, np.asarray(cv2.inRange(hsv, np.array(lo), np.array(hi)), dtype=np.uint8))
     return cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
 
 

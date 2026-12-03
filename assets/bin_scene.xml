@@ -1,0 +1,78 @@
+<!--
+  Cluttered-bin picking scene.
+
+  Same Panda, table and overhead RGB-D camera as pick_place_scene.xml, plus a
+  source bin (objects are piled in it) and a drop tote. The objects themselves are
+  generated per episode by pickplace.bin_scene through MjSpec, so their number,
+  shapes, sizes, friction and transparency can vary from seed to seed.
+-->
+<mujoco model="franka bin picking">
+  <include file="franka_emika_panda/panda.xml"/>
+  <compiler meshdir="franka_emika_panda/assets"/>
+
+  <option timestep="0.002" cone="elliptic" impratio="10" noslip_iterations="3"/>
+
+  <visual>
+    <headlight diffuse="0.4 0.4 0.4" ambient="0.25 0.25 0.25" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="150" elevation="-25" offwidth="1280" offheight="960"/>
+    <quality shadowsize="4096"/>
+    <map znear="0.01"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.35 0.45 0.6" rgb2="0.05 0.05 0.1" width="512" height="3072"/>
+    <texture type="2d" name="floor" builtin="checker" mark="edge" rgb1="0.22 0.24 0.27" rgb2="0.18 0.2 0.23"
+      markrgb="0.5 0.5 0.5" width="300" height="300"/>
+    <material name="floor" texture="floor" texuniform="true" texrepeat="4 4" reflectance="0.1"/>
+    <material name="table" rgba="0.58 0.56 0.53 1" specular="0.1" shininess="0.1"/>
+    <material name="leg" rgba="0.2 0.2 0.22 1"/>
+    <material name="bin" rgba="0.25 0.32 0.42 1" specular="0.1"/>
+    <material name="tote" rgba="0.35 0.35 0.38 1" specular="0.05"/>
+  </asset>
+
+  <default>
+    <default class="wall">
+      <geom type="box" material="bin" friction="0.6 0.01 0.001"/>
+    </default>
+    <default class="tote_wall">
+      <geom type="box" material="tote"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light pos="0.4 -0.4 2.0" dir="-0.1 0.2 -1" directional="true" diffuse="0.5 0.5 0.5" castshadow="true"/>
+    <light pos="-0.5 0.6 2.0" dir="0.3 -0.3 -1" directional="true" diffuse="0.25 0.25 0.25" castshadow="false"/>
+    <geom name="floor" type="plane" size="0 0 0.05" pos="0 0 -0.75" material="floor"/>
+
+    <body name="table" pos="0.35 0 0">
+      <geom name="table_top" type="box" size="0.6 0.6 0.025" pos="0 0 -0.025" material="table"/>
+      <geom type="box" size="0.03 0.03 0.36" pos="0.54 0.54 -0.41" material="leg" contype="0" conaffinity="0"/>
+      <geom type="box" size="0.03 0.03 0.36" pos="0.54 -0.54 -0.41" material="leg" contype="0" conaffinity="0"/>
+      <geom type="box" size="0.03 0.03 0.36" pos="-0.54 0.54 -0.41" material="leg" contype="0" conaffinity="0"/>
+      <geom type="box" size="0.03 0.03 0.36" pos="-0.54 -0.54 -0.41" material="leg" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- Source bin: inner 0.34 x 0.40 m, walls 5 cm high (a shallow tray: the Panda hand is 20 cm long), 1 cm thick, floor plate 5 mm. -->
+    <body name="bin" pos="0.49 0.08 0">
+      <geom name="bin_floor" class="wall" size="0.18 0.21 0.0025" pos="0 0 0.0025"/>
+      <geom name="bin_wall_px" class="wall" size="0.005 0.21 0.025" pos="0.175 0 0.025"/>
+      <geom name="bin_wall_nx" class="wall" size="0.005 0.21 0.025" pos="-0.175 0 0.025"/>
+      <geom name="bin_wall_py" class="wall" size="0.18 0.005 0.025" pos="0 0.205 0.025"/>
+      <geom name="bin_wall_ny" class="wall" size="0.18 0.005 0.025" pos="0 -0.205 0.025"/>
+    </body>
+
+    <!-- Drop tote: picked objects are released above it. -->
+    <body name="tote" pos="0.42 -0.32 0">
+      <geom name="tote_floor" class="tote_wall" size="0.16 0.08 0.0025" pos="0 0 0.0025"/>
+      <geom class="tote_wall" size="0.004 0.08 0.04" pos="0.156 0 0.04"/>
+      <geom class="tote_wall" size="0.004 0.08 0.04" pos="-0.156 0 0.04"/>
+      <geom class="tote_wall" size="0.16 0.004 0.04" pos="0 0.076 0.04"/>
+      <geom class="tote_wall" size="0.16 0.004 0.04" pos="0 -0.076 0.04"/>
+    </body>
+
+    <camera name="overhead" pos="0.5 -0.03 0.9" quat="1 0 0 0" fovy="45"/>
+    <body name="showcase_target" pos="0.42 -0.05 0.12"/>
+    <camera name="showcase" mode="targetbody" target="showcase_target" pos="1.25 0.55 0.85" fovy="42"/>
+  </worldbody>
+</mujoco>

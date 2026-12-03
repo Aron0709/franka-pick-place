@@ -13,6 +13,10 @@ media/*
 !media/demo.gif
 !media/perception.png
 !media/frame.png
+!media/clutter_before_after.gif
+!media/transparent_before_after.gif
+!media/soft_before_after.gif
+!media/clutter_perception.png
 
 # OS / editor
 .DS_Store
