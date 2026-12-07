@@ -309,15 +309,11 @@ def evaluate_grasp(
     )
 
 
-def detect_grasps(
-    hmap: HeightMap,
-    rng: np.random.Generator,
-    params: GraspParams = GraspParams(),
-    use_holes: bool = True,
-    blocked: list[tuple[FloatArray, float]] | None = None,
-    stats: dict[str, int] | None = None,
-) -> list[Grasp]:
-    """Antipodal top-down grasps sorted best-first (see module docstring)."""
+def prepare_map(hmap: HeightMap, use_holes: bool = True) -> tuple[FloatArray, list[BoolArray], BoolArray]:
+    """Planning map: walls as obstacles and (optionally) invalid-depth blobs as tall obstacles.
+
+    Returns ``(heights, hole_blobs, hole_cells)``.
+    """
     hm = hmap.heights.copy()
     interior = bin_interior_mask(hmap.shape)
     # Known cell geometry: everything outside the bin's inner walls is an obstacle at least as
@@ -336,18 +332,91 @@ def detect_grasps(
             m = lab_h == k
             if m.sum() >= 60:  # >= ~5 cm^2
                 hole_labels.append(m)
-                # Unknown height: treat as an obstacle as tall as the bin wall.
-                grown = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
-                hm[grown] = np.maximum(hm[grown], HOLE_OBSTACLE_HEIGHT)
-                hole_cells |= grown
+                hole_cells |= mark_obstacle(hm, m)
+    return hm, hole_labels, hole_cells
 
+
+def mark_obstacle(hm: FloatArray, mask: BoolArray) -> BoolArray:
+    """Unknown height (invalid depth): treat the grown footprint as an obstacle as tall as the bin wall."""
+    grown = cv2.dilate(mask.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    hm[grown] = np.maximum(hm[grown], HOLE_OBSTACLE_HEIGHT)
+    return np.asarray(grown)
+
+
+def height_gradient(hm: FloatArray) -> tuple[FloatArray, FloatArray]:
     hm32 = hm.astype(np.float32)
-    grad = (
+    return (
         (cv2.Sobel(hm32, cv2.CV_32F, 1, 0, ksize=3) / (8 * CELL)).astype(np.float64),
         (cv2.Sobel(hm32, cv2.CV_32F, 0, 1, ksize=3) / (8 * CELL)).astype(np.float64),
     )
-    n, labels = segment_objects(HeightMap(hm, hmap.observed, hmap.holes))
+
+
+def best_region_grasp(
+    hm: FloatArray,
+    grad: tuple[FloatArray, FloatArray],
+    ii: NDArray[np.intp],
+    jj: NDArray[np.intp],
+    rng: np.random.Generator,
+    params: GraspParams,
+    segment: int = -1,
+    stats: dict[str, int] | None = None,
+) -> Grasp | None:
+    """Best antipodal grasp on one object region (cells ``ii, jj`` of the map)."""
     yaws = np.linspace(-np.pi / 2, np.pi / 2, params.n_yaws, endpoint=False)
+    # Candidate centres: the region's top (centroid + samples) and a few random cells.
+    zs = hm[ii, jj]
+    top = zs >= zs.max() - 0.01
+    ti, tj = ii[top], jj[top]
+    cells = [(float(ii.mean()), float(jj.mean())), (float(ti.mean()), float(tj.mean()))]
+    pick = rng.choice(len(ti), size=min(params.samples_per_segment, len(ti)), replace=False)
+    cells += [(float(ti[p]), float(tj[p])) for p in pick]
+    pick = rng.choice(len(ii), size=min(params.samples_per_segment // 2, len(ii)), replace=False)
+    cells += [(float(ii[p]), float(jj[p])) for p in pick]
+    top_centroid = xy_of(float(ti.mean()), float(tj.mean()))
+    best: Grasp | None = None
+    for ci, cj in cells:
+        center = xy_of(ci, cj)
+        for yaw in yaws:
+            for depth in params.depths:
+                g = evaluate_grasp(
+                    hm,
+                    grad,
+                    center,
+                    float(yaw),
+                    depth,
+                    params.max_width,
+                    stats=stats,
+                    min_clearance=params.min_clearance,
+                    split_at_edges=params.split_at_edges,
+                )
+                if g is None:
+                    continue
+                # Deeper = more contact area; far from the top region's centroid = more torque.
+                off_centre = float(np.linalg.norm(g.position[:2] - top_centroid))
+                score = g.score + 8.0 * (g.details["z_top"] - g.position[2]) - 8.0 * off_centre
+                if best is None or score > best.score:
+                    best = Grasp(g.position, g.yaw, g.opening, g.width, score, segment, False, g.details)
+    return best
+
+
+def filter_blocked(grasps: list[Grasp], blocked: list[tuple[FloatArray, float]] | None) -> list[Grasp]:
+    if blocked:
+        grasps = [g for g in grasps if all(np.linalg.norm(g.position[:2] - p) > r for p, r in blocked)]
+    return sorted(grasps, key=lambda g: -g.score)
+
+
+def detect_grasps(
+    hmap: HeightMap,
+    rng: np.random.Generator,
+    params: GraspParams = GraspParams(),
+    use_holes: bool = True,
+    blocked: list[tuple[FloatArray, float]] | None = None,
+    stats: dict[str, int] | None = None,
+) -> list[Grasp]:
+    """Antipodal top-down grasps sorted best-first (see module docstring)."""
+    hm, hole_labels, hole_cells = prepare_map(hmap, use_holes)
+    grad = height_gradient(hm)
+    n, labels = segment_objects(HeightMap(hm, hmap.observed, hmap.holes))
     grasps: list[Grasp] = []
     for k in range(1, n):
         ii, jj = np.nonzero(labels == k)
@@ -355,39 +424,7 @@ def detect_grasps(
             continue
         if np.mean(hole_cells[ii, jj]) > 0.5:
             continue  # invalid-depth obstacle, handled by hole_grasp below
-        # Candidate centres: the segment's top region (centroid + samples) and a few random cells.
-        zs = hm[ii, jj]
-        top = zs >= zs.max() - 0.01
-        ti, tj = ii[top], jj[top]
-        cells = [(float(ii.mean()), float(jj.mean())), (float(ti.mean()), float(tj.mean()))]
-        pick = rng.choice(len(ti), size=min(params.samples_per_segment, len(ti)), replace=False)
-        cells += [(float(ti[p]), float(tj[p])) for p in pick]
-        pick = rng.choice(len(ii), size=min(params.samples_per_segment // 2, len(ii)), replace=False)
-        cells += [(float(ii[p]), float(jj[p])) for p in pick]
-        top_centroid = xy_of(float(ti.mean()), float(tj.mean()))
-        best: Grasp | None = None
-        for ci, cj in cells:
-            center = xy_of(ci, cj)
-            for yaw in yaws:
-                for depth in params.depths:
-                    g = evaluate_grasp(
-                        hm,
-                        grad,
-                        center,
-                        float(yaw),
-                        depth,
-                        params.max_width,
-                        stats=stats,
-                        min_clearance=params.min_clearance,
-                        split_at_edges=params.split_at_edges,
-                    )
-                    if g is None:
-                        continue
-                    # Deeper = more contact area; far from the top region's centroid = more torque.
-                    off_centre = float(np.linalg.norm(g.position[:2] - top_centroid))
-                    score = g.score + 8.0 * (g.details["z_top"] - g.position[2]) - 8.0 * off_centre
-                    if best is None or score > best.score:
-                        best = Grasp(g.position, g.yaw, g.opening, g.width, score, k, False, g.details)
+        best = best_region_grasp(hm, grad, ii, jj, rng, params, k, stats)
         if best is not None:
             grasps.append(best)
 
@@ -395,14 +432,15 @@ def detect_grasps(
         g = hole_grasp(hm, m)
         if g is not None:
             grasps.append(g)
-    if blocked:
-        grasps = [g for g in grasps if all(np.linalg.norm(g.position[:2] - p) > r for p, r in blocked)]
-    grasps.sort(key=lambda g: -g.score)
-    return grasps
+    return filter_blocked(grasps, blocked)
 
 
-def hole_grasp(hm: FloatArray, mask: BoolArray) -> Grasp | None:
-    """Grasp an invalid-depth blob: footprint from the hole mask, low fixed grasp height."""
+def hole_grasp(hm: FloatArray, mask: BoolArray, opening: float | None = None) -> Grasp | None:
+    """Grasp an invalid-depth blob: footprint from the hole mask, low fixed grasp height.
+
+    ``opening`` defaults to the full stroke: a dropout blob is an incomplete footprint, so
+    its width is a lower bound. A caller with a complete footprint can pre-shape tighter.
+    """
     ii, jj = np.nonzero(mask)
     pts = (np.stack([MAP_LO[0] + (ii + 0.5) * CELL, MAP_LO[1] + (jj + 0.5) * CELL], -1) * 1000).astype(np.float32)
     (cx, cy), (w0, h0), ang = cv2.minAreaRect(pts)
@@ -418,7 +456,7 @@ def hole_grasp(hm: FloatArray, mask: BoolArray) -> Grasp | None:
     upright = max(w0, h0) < 1.3 * min(w0, h0)
     z_g = BIN_FLOOR_Z + (0.05 if upright else 0.03)
     u = np.array([np.cos(yaw), np.sin(yaw)])
-    opening = MAX_OPENING
+    opening = MAX_OPENING if opening is None else min(MAX_OPENING, max(opening, width + 0.01))
     # The hole's own cells are ignored in the finger check: they are the object being grasped.
     hm2 = hm.copy()
     grown = cv2.dilate(mask.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0

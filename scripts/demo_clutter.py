@@ -4,6 +4,7 @@
     python scripts/demo_clutter.py --what transparent   # media/transparent_before_after.gif
     python scripts/demo_clutter.py --what soft          # media/soft_before_after.gif
     python scripts/demo_clutter.py --what perception    # media/clutter_perception.png
+    python scripts/demo_clutter.py --what vision        # media/vision_perception.png (OWLv2 + SAM)
 
 Each GIF runs the baseline (left) and the recovery pipeline (right) on the same seed:
 same pile, same injected failures. The "in tote" counter in the label is ground truth,
@@ -237,12 +238,97 @@ def record_soft(method: str, young: float, seed: int, size: tuple[int, int]) -> 
     return rec.frames
 
 
+def vision_figure(seed: int, condition: str = "transparent") -> None:
+    """OWLv2 boxes + SAM masks, the depth image, and the mask-based grasps on the height map."""
+    import evaluate_clutter as ev
+
+    from pickplace.grasping import build_height_map
+    from pickplace.vision import OwlSamSegmenter, detect_grasps_vision, mask_regions
+
+    inj = ev.CONDITIONS[condition]
+    rng = np.random.default_rng(seed)
+    objects = sample_objects(rng, EpisodeConfig(injection=inj))
+    model = build_bin_model(objects)
+    handles = BinHandles.from_model(model, objects)
+    data = mujoco.MjData(model)
+    camera = DepthCamera(model, np.random.default_rng([seed, 7]))
+    task = BinPickingTask(model, data, handles, camera, BinTaskConfig())
+    settle_pile(model, data, handles, objects, rng, task.q_observe)
+    rgb = camera.render_rgb(data)
+    depth = camera.render_depth(data)
+    cam_pos, cam_mat = camera.extrinsics(data)
+    camera_intr = camera.intrinsics
+    camera.close()
+    hmap = build_height_map(depth, camera_intr, cam_pos, cam_mat)
+    dets = OwlSamSegmenter().detect(rgb)
+    regions = mask_regions(dets, depth, camera_intr, cam_pos, cam_mat, hmap.shape)
+    grasps = detect_grasps_vision(hmap, depth, dets, camera_intr, cam_pos, cam_mat, np.random.default_rng(0))
+
+    # Panel 1: RGB with SAM masks and OWLv2 boxes / labels.
+    vis = rgb.copy()
+    colors = np.random.default_rng(1).integers(60, 255, (max(1, len(dets)), 3))
+    invisible = {id(r.detection) for r in regions if r.depth_invisible}
+    for k, det in enumerate(dets):
+        c = (255, 0, 255) if id(det) in invisible else tuple(int(x) for x in colors[k])
+        vis[det.mask] = (0.45 * vis[det.mask] + 0.55 * np.array(c)).astype(np.uint8)
+    up = 2
+    vis = cv2.resize(vis, None, fx=up, fy=up, interpolation=cv2.INTER_LINEAR)
+    for det in dets:
+        b = (det.box * up).astype(int)
+        cv2.rectangle(vis, (b[0], b[1]), (b[2], b[3]), (255, 255, 255), 1)
+        name = det.label.removeprefix("a ").removeprefix("an ").replace("transparent ", "")
+        cv2.putText(vis, f"{name} {det.score:.2f}", (b[0] + 2, b[1] + 12), 0, 0.38, (255, 255, 255), 1, cv2.LINE_AA)
+
+    d_vis = (255 * (1 - np.clip((depth - 0.8) / 0.12, 0, 1))).astype(np.uint8)
+    d_rgb = np.asarray(cv2.applyColorMap(d_vis, cv2.COLORMAP_VIRIDIS)[:, :, ::-1], dtype=np.uint8).copy()
+    d_rgb[depth <= 0] = (255, 0, 255)
+
+    h = np.clip(hmap.heights / 0.1, 0, 1)
+    hm_img = cv2.applyColorMap((255 * h).astype(np.uint8), cv2.COLORMAP_VIRIDIS)[:, :, ::-1]
+    hm_img = np.ascontiguousarray(np.flipud(np.transpose(hm_img, (1, 0, 2))))
+    scale = 3
+    hm_img = cv2.resize(hm_img, None, fx=scale, fy=scale, interpolation=cv2.INTER_NEAREST)
+    for r in regions:
+        m = np.flipud(r.cells.T).repeat(scale, 0).repeat(scale, 1).astype(np.uint8)
+        contours, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        color = (255, 0, 255) if r.depth_invisible else (230, 230, 230)
+        cv2.drawContours(hm_img, contours, -1, color, 2 if r.depth_invisible else 1)
+
+    def to_px(xy: NDArray[np.float64]) -> tuple[int, int]:
+        ij = (xy - MAP_LO) / CELL
+        return int(ij[0] * scale), int((hmap.shape[1] - ij[1]) * scale)
+
+    for g in grasps[:8]:
+        color = (255, 0, 255) if g.from_hole else (255, 255, 255)
+        u = np.array([np.cos(g.yaw), np.sin(g.yaw)]) * g.opening / 2
+        p0, p1 = to_px(g.position[:2] - u), to_px(g.position[:2] + u)
+        cv2.line(hm_img, p0, p1, color, 2, cv2.LINE_AA)
+        for p in (p0, p1):
+            cv2.circle(hm_img, p, 4, color, -1, cv2.LINE_AA)
+    target_h = 400
+
+    def fit(img: Frame) -> Frame:
+        size = (round(img.shape[1] * target_h / img.shape[0]), target_h)
+        return np.asarray(cv2.resize(img, size, interpolation=cv2.INTER_AREA), dtype=np.uint8)
+
+    panels = [
+        _label(fit(vis[0 : 330 * up, 170 * up : 450 * up]), ["OWLv2 boxes + SAM masks", "magenta: no depth"]),
+        _label(fit(d_rgb[0:330, 170:450]), ["depth (magenta = no return)"]),
+        _label(fit(np.asarray(hm_img, dtype=np.uint8)), ["masks on height map + grasps"]),
+    ]
+    gap = np.full((target_h, 6, 3), 255, np.uint8)
+    fig = np.hstack([panels[0], gap, panels[1], gap, panels[2]])
+    path = MEDIA_DIR / "vision_perception.png"
+    imageio.imwrite(path, fig)
+    print(f"wrote {path}")
+
+
 def main() -> None:
     import sys
 
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--what", choices=("clutter", "transparent", "soft", "perception"), required=True)
+    ap.add_argument("--what", choices=("clutter", "transparent", "soft", "perception", "vision"), required=True)
     ap.add_argument("--seed", type=int, default=3)
     ap.add_argument("--max-attempts", type=int, default=16)
     args = ap.parse_args()
@@ -257,6 +343,8 @@ def main() -> None:
         left = record_soft("position", 1e4, args.seed, size)
         right = record_soft("force_limited", 1e4, args.seed, size)
         save_gif(side_by_side(left, right, stride=2), "soft_before_after.gif", fps=12)
+    elif args.what == "vision":
+        vision_figure(args.seed)
     else:
         perception_figure(args.seed, "transparent")
 

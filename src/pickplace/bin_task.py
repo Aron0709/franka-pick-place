@@ -51,6 +51,7 @@ from pickplace.grasping import (
 from pickplace.ik import DifferentialIK, top_down_rotation
 from pickplace.perception import CameraIntrinsics
 from pickplace.scene import HOME_QPOS
+from pickplace.vision import Detection, Segmenter, detect_grasps_vision
 
 FloatArray = NDArray[np.float64]
 
@@ -151,6 +152,9 @@ class BinTaskConfig:
     block_observations: int = 2
     max_stirs: int = 6
     use_holes: bool = True  # treat invalid-depth blobs as objects (transparent handling)
+    # "depth": height-map segmentation only. "vision": OWLv2 + SAM masks lifted with depth, plus
+    # depth segments / holes no mask covers. "vision_only": masks only (no depth fallback).
+    perception: str = "depth"
 
     @property
     def is_baseline(self) -> bool:
@@ -226,6 +230,7 @@ class BinPickingTask:
         rng: np.random.Generator | None = None,
         injector: FailureInjector | None = None,
         on_event: EventHook | None = None,
+        segmenter: Segmenter | None = None,
     ):
         self.model = model
         self.data = data
@@ -245,6 +250,11 @@ class BinPickingTask:
         self.stirs = 0
         self.n_released = 0
         self.last_height_map: HeightMap | None = None
+        self.segmenter = segmenter
+        if config.perception != "depth" and segmenter is None:
+            raise ValueError(f"perception={config.perception!r} needs a segmenter")
+        self.last_depth: NDArray[np.float32] | None = None
+        self.last_detections: list[Detection] = []
         self.set_grip_force(config.grip_force)
 
     # ------------------------------------------------------------- gripper / sensing
@@ -326,9 +336,31 @@ class BinPickingTask:
     def _observe(self) -> HeightMap:
         self.arm.move_joints(self.q_observe, self.cfg.observe_move_time)
         self.arm.step(self.cfg.settle_time)
-        hmap = self.camera.height_map(self.data)
+        cam_pos, cam_mat = self.camera.extrinsics(self.data)
+        depth = self.camera.render_depth(self.data)
+        hmap = build_height_map(depth, self.camera.intrinsics, cam_pos, cam_mat)
         self.last_height_map = hmap
+        self.last_depth = depth
+        if self.segmenter is not None and self.cfg.perception != "depth":
+            self.last_detections = self.segmenter.detect(self.camera.render_rgb(self.data))
         return hmap
+
+    def detect(self, hmap: HeightMap, params: GraspParams, blocked: list[tuple[FloatArray, float]]) -> list[Grasp]:
+        if self.cfg.perception == "depth" or self.last_depth is None:
+            return detect_grasps(hmap, self.rng, params, use_holes=self.cfg.use_holes, blocked=blocked)
+        cam_pos, cam_mat = self.camera.extrinsics(self.data)
+        return detect_grasps_vision(
+            hmap,
+            self.last_depth,
+            self.last_detections,
+            self.camera.intrinsics,
+            cam_pos,
+            cam_mat,
+            self.rng,
+            params,
+            fallback=self.cfg.perception == "vision",
+            blocked=blocked,
+        )
 
     def choose_grasp(self, hmap: HeightMap) -> Grasp | None:
         """Baseline: naive grasp. Recovery: strict -> relaxed -> naive fallback chain."""
@@ -336,7 +368,7 @@ class BinPickingTask:
             return naive_grasp(hmap)
         blocked = [(xy, self.cfg.block_radius) for xy, _ in self.blocked]
         for params in (GraspParams(), GraspParams(min_clearance=-0.015, split_at_edges=True)):
-            grasps = detect_grasps(hmap, self.rng, params, use_holes=self.cfg.use_holes, blocked=blocked)
+            grasps = self.detect(hmap, params, blocked)
             if grasps:
                 return grasps[0]
         if self.blocked and self.stirs < self.cfg.max_stirs:

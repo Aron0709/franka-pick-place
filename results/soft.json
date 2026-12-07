@@ -7,6 +7,7 @@
   "peak_force": 152.79981541903948,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 0
  },
  {
@@ -17,6 +18,7 @@
   "peak_force": 106.57521438870606,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 1
  },
  {
@@ -27,6 +29,7 @@
   "peak_force": 101.87769062906902,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 2
  },
  {
@@ -37,6 +40,7 @@
   "peak_force": 135.489433260813,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 3
  },
  {
@@ -47,6 +51,7 @@
   "peak_force": 123.91020547736966,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 4
  },
  {
@@ -57,6 +62,7 @@
   "peak_force": 143.8229255375297,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 0
  },
  {
@@ -67,6 +73,7 @@
   "peak_force": 111.24374564937278,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 1
  },
  {
@@ -77,6 +84,7 @@
   "peak_force": 100.78793050432785,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 2
  },
  {
@@ -87,6 +95,7 @@
   "peak_force": 140.8950015031259,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 3
  },
  {
@@ -97,6 +106,7 @@
   "peak_force": 126.11592941050912,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 4
  },
  {
@@ -107,6 +117,7 @@
   "peak_force": 149.90337844302644,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 0
  },
  {
@@ -117,6 +128,7 @@
   "peak_force": 139.7230218001947,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 1
  },
  {
@@ -127,6 +139,7 @@
   "peak_force": 131.05985067154532,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 2
  },
  {
@@ -137,6 +150,7 @@
   "peak_force": 137.54367488081766,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 3
  },
  {
@@ -147,6 +161,7 @@
   "peak_force": 135.21417496515664,
   "grip_force_limit": 100.0,
   "attempts": 1,
+  "label": "",
   "seed": 4
  },
  {
@@ -157,6 +172,7 @@
   "peak_force": 6.506671039858432,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
   "seed": 0
  },
  {
@@ -167,6 +183,7 @@
   "peak_force": 24.642478889164334,
   "grip_force_limit": 4.7088,
   "attempts": 2,
+  "label": "",
   "seed": 1
  },
  {
@@ -177,6 +194,7 @@
   "peak_force": 5.053952765290481,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
   "seed": 2
  },
  {
@@ -187,6 +205,7 @@
   "peak_force": 6.353330561999962,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
   "seed": 3
  },
  {
@@ -197,6 +216,7 @@
   "peak_force": 6.966073286736501,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
   "seed": 4
  },
  {
@@ -207,6 +227,7 @@
   "peak_force": 7.508336757519025,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
   "seed": 0
  },
  {
@@ -217,6 +238,7 @@
   "peak_force": 69.91433491186497,
   "grip_force_limit": 4.7088,
   "attempts": 2,
+  "label": "",
   "seed": 1
  },
  {
@@ -227,6 +249,7 @@
   "peak_force": 10.584012621364321,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
   "seed": 2
  },
  {
@@ -237,6 +260,7 @@
   "peak_force": 6.91251839441691,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
   "seed": 3
  },
  {
@@ -247,6 +271,7 @@
   "peak_force": 7.8724360337867365,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
   "seed": 4
  },
  {
@@ -257,6 +282,7 @@
   "peak_force": 14.099366424551812,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
   "seed": 0
  },
  {
@@ -267,6 +293,7 @@
   "peak_force": 11.09302888125564,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
   "seed": 1
  },
  {
@@ -277,6 +304,7 @@
   "peak_force": 10.333528639578713,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
   "seed": 2
  },
  {
@@ -287,6 +315,7 @@
   "peak_force": 11.701674479470231,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
   "seed": 3
  },
  {
@@ -297,6 +326,172 @@
   "peak_force": 9.303234960744934,
   "grip_force_limit": 2.3544,
   "attempts": 1,
+  "label": "",
+  "seed": 4
+ },
+ {
+  "method": "vision",
+  "young": 5000.0,
+  "lifted": true,
+  "compression": 0.8467456994509557,
+  "peak_force": 101.43880278206957,
+  "grip_force_limit": 24.0,
+  "attempts": 1,
+  "label": "a toy block",
+  "seed": 0
+ },
+ {
+  "method": "vision",
+  "young": 5000.0,
+  "lifted": true,
+  "compression": 0.860217899546197,
+  "peak_force": 100.98396456252138,
+  "grip_force_limit": 48.0,
+  "attempts": 2,
+  "label": "a toy block",
+  "seed": 1
+ },
+ {
+  "method": "vision",
+  "young": 5000.0,
+  "lifted": true,
+  "compression": 0.8686803304278415,
+  "peak_force": 131.57829098996814,
+  "grip_force_limit": 48.0,
+  "attempts": 2,
+  "label": "a toy block",
+  "seed": 2
+ },
+ {
+  "method": "vision",
+  "young": 5000.0,
+  "lifted": true,
+  "compression": 0.8469558981766143,
+  "peak_force": 86.10201081533982,
+  "grip_force_limit": 24.0,
+  "attempts": 1,
+  "label": "a toy block",
+  "seed": 3
+ },
+ {
+  "method": "vision",
+  "young": 5000.0,
+  "lifted": true,
+  "compression": 0.887039655054843,
+  "peak_force": 118.01472939169909,
+  "grip_force_limit": 48.0,
+  "attempts": 2,
+  "label": "a toy block",
+  "seed": 4
+ },
+ {
+  "method": "vision",
+  "young": 10000.0,
+  "lifted": true,
+  "compression": 0.7647617119881689,
+  "peak_force": 82.73273053057486,
+  "grip_force_limit": 24.0,
+  "attempts": 1,
+  "label": "a toy block",
+  "seed": 0
+ },
+ {
+  "method": "vision",
+  "young": 10000.0,
+  "lifted": true,
+  "compression": 0.8035661157080932,
+  "peak_force": 82.96292843717956,
+  "grip_force_limit": 24.0,
+  "attempts": 1,
+  "label": "a toy block",
+  "seed": 1
+ },
+ {
+  "method": "vision",
+  "young": 10000.0,
+  "lifted": true,
+  "compression": 0.81252138697769,
+  "peak_force": 62.273828278991076,
+  "grip_force_limit": 24.0,
+  "attempts": 1,
+  "label": "a toy block",
+  "seed": 2
+ },
+ {
+  "method": "vision",
+  "young": 10000.0,
+  "lifted": true,
+  "compression": 0.7701064014494114,
+  "peak_force": 82.2926259434202,
+  "grip_force_limit": 24.0,
+  "attempts": 1,
+  "label": "a toy block",
+  "seed": 3
+ },
+ {
+  "method": "vision",
+  "young": 10000.0,
+  "lifted": true,
+  "compression": 0.7844203286394636,
+  "peak_force": 56.58589592096793,
+  "grip_force_limit": 24.0,
+  "attempts": 1,
+  "label": "a toy block",
+  "seed": 4
+ },
+ {
+  "method": "vision",
+  "young": 30000.0,
+  "lifted": true,
+  "compression": 0.41479085279239647,
+  "peak_force": 106.42666828675641,
+  "grip_force_limit": 24.0,
+  "attempts": 1,
+  "label": "a toy block",
+  "seed": 0
+ },
+ {
+  "method": "vision",
+  "young": 30000.0,
+  "lifted": true,
+  "compression": 0.5228842676661287,
+  "peak_force": 117.19202272512763,
+  "grip_force_limit": 24.0,
+  "attempts": 1,
+  "label": "a toy block",
+  "seed": 1
+ },
+ {
+  "method": "vision",
+  "young": 30000.0,
+  "lifted": true,
+  "compression": 0.5034126211328358,
+  "peak_force": 77.38484148022077,
+  "grip_force_limit": 24.0,
+  "attempts": 1,
+  "label": "a toy block",
+  "seed": 2
+ },
+ {
+  "method": "vision",
+  "young": 30000.0,
+  "lifted": true,
+  "compression": 0.39660952141651584,
+  "peak_force": 113.65723850810315,
+  "grip_force_limit": 24.0,
+  "attempts": 1,
+  "label": "a toy block",
+  "seed": 3
+ },
+ {
+  "method": "vision",
+  "young": 30000.0,
+  "lifted": true,
+  "compression": 0.43818405854386344,
+  "peak_force": 98.65291308957727,
+  "grip_force_limit": 24.0,
+  "attempts": 1,
+  "label": "a toy block",
   "seed": 4
  }
 ]

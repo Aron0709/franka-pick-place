@@ -17,6 +17,7 @@ media/*
 !media/transparent_before_after.gif
 !media/soft_before_after.gif
 !media/clutter_perception.png
+!media/vision_perception.png
 
 # OS / editor
 .DS_Store

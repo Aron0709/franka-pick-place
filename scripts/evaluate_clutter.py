@@ -13,6 +13,11 @@ noise for every method. Ground truth is read *only* here, to score:
     python scripts/evaluate_clutter.py --condition clutter --method baseline --seeds 0 20
     python scripts/evaluate_clutter.py --condition failures --method recovery --seeds 0 20
     python scripts/evaluate_clutter.py --summarize        # results/clutter/*.json -> results/clutter.md
+
+Pretrained-vision methods (need ``pip install -e ".[vision]"``; weights go to the Hugging Face cache):
+
+    python scripts/evaluate_clutter.py --condition transparent --method vision --seeds 0 20
+    python scripts/evaluate_clutter.py --condition transparent --method vision_oracle   # simulator masks
 """
 
 from __future__ import annotations
@@ -37,6 +42,7 @@ from pickplace.bin_scene import (
     settle_pile,
 )
 from pickplace.bin_task import AttemptRecord, BinPickingTask, BinTaskConfig, DepthCamera, FailureInjector
+from pickplace.vision import Segmenter, SimSegmenter
 
 RESULTS_DIR = Path(__file__).resolve().parents[1] / "results" / "clutter"
 
@@ -49,7 +55,24 @@ METHODS: dict[str, BinTaskConfig] = {
     "baseline": BinTaskConfig(method="baseline"),
     "recovery": BinTaskConfig(method="recovery"),
     "recovery_no_holes": BinTaskConfig(method="recovery", use_holes=False),
+    # OWLv2 + SlimSAM masks lifted with depth (+ depth segments / holes that no mask covers).
+    "vision": BinTaskConfig(method="recovery", perception="vision"),
+    # Masks only: no depth-edge segments and no invalid-depth blobs.
+    "vision_only": BinTaskConfig(method="recovery", perception="vision_only"),
+    # Upper bound: perfect masks from MuJoCo's segmentation buffer instead of the networks.
+    "vision_oracle": BinTaskConfig(method="recovery", perception="vision"),
 }
+_SEGMENTER: Segmenter | None = None
+
+
+def pretrained_segmenter() -> Segmenter:
+    """Load OWLv2 + SlimSAM once per process (lazy import: torch is an optional dependency)."""
+    global _SEGMENTER
+    if _SEGMENTER is None:
+        from pickplace.vision import OwlSamSegmenter
+
+        _SEGMENTER = OwlSamSegmenter()
+    return _SEGMENTER
 
 
 @dataclass
@@ -126,8 +149,23 @@ def run_episode(seed: int, condition: str, method: str) -> EpisodeResult:
                 if moved and not in_tote(pos(k)):
                     state["glass_hits"] = int(state["glass_hits"]) + 1  # type: ignore[call-overload]
 
+    segmenter: Segmenter | None = None
+    sim_seg: SimSegmenter | None = None
+    if method == "vision_oracle":
+        sim_seg = SimSegmenter(model, data, "overhead", {int(g): "an object" for g in handles.object_geoms})
+        segmenter = sim_seg
+    elif cfg.perception != "depth":
+        segmenter = pretrained_segmenter()
     task = BinPickingTask(
-        model, data, handles, camera, cfg, rng=np.random.default_rng([seed, 3]), injector=injector, on_event=on_event
+        model,
+        data,
+        handles,
+        camera,
+        cfg,
+        rng=np.random.default_rng([seed, 3]),
+        injector=injector,
+        on_event=on_event,
+        segmenter=segmenter,
     )
     settle_pile(model, data, handles, objects, rng, task.q_observe)
     start_in_bin = [k for k in range(len(objects)) if in_bin(pos(k))]
@@ -137,6 +175,8 @@ def run_episode(seed: int, condition: str, method: str) -> EpisodeResult:
     log = task.run()
     wall = time.time() - t0
     camera.close()
+    if sim_seg is not None:
+        sim_seg.close()
 
     cleared = [k for k in start_in_bin if not in_bin(pos(k))]
     tote = [k for k in range(len(objects)) if in_tote(pos(k))]

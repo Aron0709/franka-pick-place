@@ -12,6 +12,10 @@ objects, then grasped in one of two ways:
   Hand ``grasp(width, speed, force)`` call works. The fingers stop when the contact
   force reaches the limit instead of when they reach their target.
 
+* ``vision`` -- the grasp comes from OWLv2 + SAM masks (:mod:`pickplace.vision`) and the
+  force limit from the detector's label: the payload-based limit if it calls the object
+  "a sponge", otherwise the rigid-object limit of the bin task (24 N).
+
 If the force-limited grasp loses the sponge on the way up (finger opening collapses), the
 robot re-observes and re-grasps once with twice the force limit.
 
@@ -28,8 +32,9 @@ import numpy as np
 
 from pickplace.bin_scene import BinHandles
 from pickplace.bin_task import BinPickingTask, BinTaskConfig, DepthCamera
-from pickplace.grasping import GraspParams, detect_grasps
+from pickplace.grasping import GraspParams, build_height_map, detect_grasps
 from pickplace.scene import ASSETS_DIR, apply_robot_tweaks
+from pickplace.vision import Segmenter, detect_grasps_vision
 
 SOFT_SCENE_XML = ASSETS_DIR / "soft_scene.xml"
 SPONGE_MASS = 0.04  # kg (flexcomp mass)
@@ -72,9 +77,12 @@ class SoftTrial:
     peak_force: float  # N, max total finger contact force while held
     grip_force_limit: float  # final tendon force limit (after any escalation)
     attempts: int = 1
+    label: str = ""  # vision: detector label of the grasped object
 
 
-def run_soft_trial(method: str, young: float, seed: int = 0, safety: float = 6.0) -> SoftTrial:
+def run_soft_trial(
+    method: str, young: float, seed: int = 0, safety: float = 6.0, segmenter: Segmenter | None = None
+) -> SoftTrial:
     rng = np.random.default_rng(seed)
     model = build_soft_model(young)
     data = mujoco.MjData(model)
@@ -92,13 +100,22 @@ def run_soft_trial(method: str, young: float, seed: int = 0, safety: float = 6.0
     mujoco.mj_forward(model, data)
     task.arm.step(0.6)  # let the sponge settle
 
+    label = ""
     if method == "position":
         limit = 100.0  # Menagerie's actuator force range; servo commanded fully closed
+    elif method == "vision":
+        if segmenter is None:
+            raise ValueError("method 'vision' needs a segmenter")
+        dets = segmenter.detect(camera.render_rgb(data))
+        in_view = sorted(dets, key=lambda d: -d.score)
+        label = in_view[0].label if in_view else ""
+        soft = label == "a sponge"
+        limit = payload_grip_force(SPONGE_MASS, SPONGE_FRICTION, safety) if soft else BinTaskConfig().grip_force
     else:
         limit = payload_grip_force(SPONGE_MASS, SPONGE_FRICTION, safety)
     attempts = 0
     lifted, held_width, rest_width, peak = False, 0.0, 1.0, 0.0
-    while attempts < (2 if method == "force_limited" else 1):
+    while attempts < (1 if method == "position" else 2):
         attempts += 1
         if attempts > 1:
             # Recovery: the sponge slipped out (detected from the finger opening collapsing),
@@ -108,7 +125,15 @@ def run_soft_trial(method: str, young: float, seed: int = 0, safety: float = 6.0
             task.arm.move_joints(task.q_observe, 1.0)
             task.arm.step(0.3)
             limit *= 2.0
-        grasps = detect_grasps(camera.height_map(data), rng, GraspParams(depths=(0.02,)))
+        params = GraspParams(depths=(0.02,))
+        if method == "vision" and segmenter is not None:
+            cam_pos, cam_mat = camera.extrinsics(data)
+            depth = camera.render_depth(data)
+            hmap = build_height_map(depth, camera.intrinsics, cam_pos, cam_mat)
+            dets = segmenter.detect(camera.render_rgb(data))
+            grasps = detect_grasps_vision(hmap, depth, dets, camera.intrinsics, cam_pos, cam_mat, rng, params)
+        else:
+            grasps = detect_grasps(camera.height_map(data), rng, params)
         if not grasps:
             break
         g = grasps[0]
@@ -134,4 +159,4 @@ def run_soft_trial(method: str, young: float, seed: int = 0, safety: float = 6.0
             break
     camera.close()
     compression = 1.0 - held_width / rest_width if lifted else float("nan")
-    return SoftTrial(method, young, lifted, compression, peak, limit, attempts)
+    return SoftTrial(method, young, lifted, compression, peak, limit, attempts, label)

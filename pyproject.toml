@@ -19,6 +19,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.6", "mypy>=1.10"]
+# Pretrained perception (OWLv2 + SlimSAM). Weights download to the Hugging Face cache on first use.
+vision = ["torch>=2.2", "transformers>=4.45"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

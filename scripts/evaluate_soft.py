@@ -1,6 +1,7 @@
 """Deformable-object grasping: position-controlled closing vs. force-limited closing.
 
 python scripts/evaluate_soft.py --seeds 5     # -> results/soft.json, results/soft.md
+python scripts/evaluate_soft.py --seeds 5 --vision   # adds the OWLv2 + SAM rows (needs the vision extra)
 """
 
 from __future__ import annotations
@@ -21,16 +22,24 @@ STIFFNESS = (5e3, 1e4, 3e4)  # Young's modulus, Pa
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--vision", action="store_true", help="also run the OWLv2 + SAM method")
     args = ap.parse_args()
+    methods: tuple[str, ...] = ("position", "force_limited")
+    segmenter = None
+    if args.vision:
+        from pickplace.vision import OwlSamSegmenter
+
+        segmenter = OwlSamSegmenter()
+        methods += ("vision",)
     trials = []
-    for method in ("position", "force_limited"):
+    for method in methods:
         for young in STIFFNESS:
             for seed in range(args.seeds):
-                t = run_soft_trial(method, young, seed)
+                t = run_soft_trial(method, young, seed, segmenter=segmenter)
                 trials.append({**asdict(t), "seed": seed, "peak_force": float(t.peak_force)})
                 print(
                     f"{method:14s} E={young:7.0f} seed {seed}: lifted={t.lifted} "
-                    f"compression={t.compression:.2f} peak={t.peak_force:.1f} N attempts={t.attempts}",
+                    f"compression={t.compression:.2f} peak={t.peak_force:.1f} N attempts={t.attempts} {t.label}",
                     flush=True,
                 )
     (RESULTS_DIR / "soft.json").write_text(json.dumps(trials, indent=1))
@@ -41,10 +50,10 @@ def main() -> None:
         f"{args.seeds} random positions per stiffness.",
         "",
         "| Closing | Young's modulus | Lifted | Attempts / trial | Mean compression while held "
-        "| Mean peak finger force |",
-        "|---|---|---|---|---|---|",
+        "| Mean peak finger force | Detector label |",
+        "|---|---|---|---|---|---|---|",
     ]
-    for method in ("position", "force_limited"):
+    for method in methods:
         for young in STIFFNESS:
             ts = [t for t in trials if t["method"] == method and t["young"] == young]
             lifted = [t for t in ts if t["lifted"]]
@@ -52,7 +61,8 @@ def main() -> None:
             att = np.mean([t["attempts"] for t in ts])
             lines.append(
                 f"| {method} | {young / 1e3:.0f} kPa | {len(lifted)}/{len(ts)} | {att:.1f} | {100 * comp:.0f}% "
-                f"| {np.mean([t['peak_force'] for t in ts]):.1f} N |"
+                f"| {np.mean([t['peak_force'] for t in ts]):.1f} N "
+                f"| {', '.join(sorted({t['label'] for t in ts if t['label']})) or 'n/a'} |"
             )
     (RESULTS_DIR / "soft.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
